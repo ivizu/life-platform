@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "商家后台",
+  "navigationBarBackgroundColor": "#ff6b6b",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true
+}

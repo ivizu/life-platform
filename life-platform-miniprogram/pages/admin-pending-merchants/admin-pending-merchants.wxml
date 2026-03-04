@@ -1,0 +1,29 @@
+<view class="container">
+  <!-- 商家列表 -->
+  <view class="merchant-list">
+    <view class="merchant-item" wx:for="{{merchants}}" wx:key="id">
+      <image class="merchant-logo" src="{{item.logo || '/images/default-shop.png'}}" mode="aspectFill"/>
+      <view class="merchant-info">
+        <text class="merchant-name">{{item.name}}</text>
+        <text class="merchant-address">{{item.address}}</text>
+        <text class="merchant-phone">{{item.ownerPhone || '暂无电话'}}</text>
+        <view class="status-tags">
+          <text class="tag status-{{item.status}}">
+            {{item.status === 0 ? '待审核' : item.status === 2 ? '已驳回' : '未知'}}
+          </text>
+        </view>
+      </view>
+      <view class="merchant-actions">
+        <view class="btn-view" bindtap="viewDetail" data-id="{{item.id}}">查看</view>
+        <view wx:if="{{item.status === 0}}" class="btn-approve" bindtap="approveMerchant" data-id="{{item.id}}">通过</view>
+        <view wx:if="{{item.status === 0}}" class="btn-reject" bindtap="rejectMerchant" data-id="{{item.id}}">驳回</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{merchants.length === 0 && !loading}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无待审核商家</text>
+  </view>
+</view>

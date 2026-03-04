@@ -1,0 +1,27 @@
+<view class="container">
+  <!-- 核销码 -->
+  <view class="card verify-card" wx:if="{{verifyCode}}">
+    <text class="verify-title">核销码</text>
+    <view class="qr-code">
+      <image src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data={{verifyCode}}" mode="aspectFit"/>
+    </view>
+    <text class="verify-code">{{verifyCode}}</text>
+    <text class="verify-tip">请向商家出示此码进行核销</text>
+  </view>
+
+  <!-- 核销列表 -->
+  <view class="card">
+    <view class="section-title">待核销</view>
+    <view class="verify-list">
+      <view class="verify-item" wx:for="{{verifyList}}" wx:key="id" bindtap="showVerifyCode" data-code="{{item.code}}">
+        <image class="verify-image" src="{{item.image}}" mode="aspectFill"/>
+        <view class="verify-info">
+          <text class="verify-name">{{item.service}}</text>
+          <text class="verify-store">{{item.store}}</text>
+          <text class="verify-expire">有效期至: {{item.expire}}</text>
+        </view>
+        <text class="verify-status {{item.status}}">{{item.statusText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

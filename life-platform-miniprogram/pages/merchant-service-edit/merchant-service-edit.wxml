@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="form-card">
+    <!-- 服务名称 -->
+    <view class="form-item">
+      <text class="form-label">服务名称 <text class="required">*</text></text>
+      <input class="form-input" placeholder="请输入服务名称" value="{{form.name}}" bindinput="onInputName"/>
+    </view>
+    
+    <!-- 服务图片 -->
+    <view class="form-item">
+      <text class="form-label">服务图片</text>
+      <view class="image-upload" bindtap="chooseImage">
+        <image wx:if="{{form.image}}" src="{{form.image}}" mode="aspectFill"/>
+        <view wx:else class="upload-placeholder">
+          <text class="upload-icon">+</text>
+          <text class="upload-text">上传图片</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 服务价格 -->
+    <view class="form-item">
+      <text class="form-label">服务价格 <text class="required">*</text></text>
+      <view class="price-input">
+        <text class="price-symbol">¥</text>
+        <input class="form-input price-field" placeholder="请输入价格" value="{{form.price}}" bindinput="onInputPrice" type="digit"/>
+      </view>
+    </view>
+    
+    <!-- 原价 -->
+    <view class="form-item">
+      <text class="form-label">原价</text>
+      <view class="price-input">
+        <text class="price-symbol">¥</text>
+        <input class="form-input price-field" placeholder="请输入原价（可选）" value="{{form.originalPrice}}" bindinput="onInputOriginalPrice" type="digit"/>
+      </view>
+    </view>
+    
+    <!-- 服务描述 -->
+    <view class="form-item">
+      <text class="form-label">服务描述</text>
+      <textarea class="form-textarea" placeholder="请输入服务描述" value="{{form.description}}" bindinput="onInputDescription" maxlength="500"/>
+      <text class="textarea-count">{{form.description.length || 0}}/500</text>
+    </view>
+  </view>
+  
+  <!-- 保存按钮 -->
+  <view class="btn-section">
+    <button class="btn-save" bindtap="saveService">保存</button>
+  </view>
+</view>

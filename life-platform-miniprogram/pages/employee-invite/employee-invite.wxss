@@ -1,0 +1,137 @@
+.container {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.invite-card {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 48rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.08);
+}
+
+.invite-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.invite-icon {
+  font-size: 80rpx;
+  margin-bottom: 16rpx;
+}
+
+.invite-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333333;
+}
+
+.invite-content {
+  text-align: center;
+  margin-bottom: 48rpx;
+}
+
+.invite-text {
+  display: block;
+  font-size: 28rpx;
+  color: #7F8C8D;
+  margin-bottom: 16rpx;
+}
+
+.highlight {
+  color: #4A90D9;
+  font-weight: 600;
+}
+
+.invite-role {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 32rpx;
+}
+
+.permission-preview {
+  background: #F5F7FA;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.preview-title {
+  display: block;
+  font-size: 24rpx;
+  color: #7F8C8D;
+  margin-bottom: 16rpx;
+}
+
+.permission-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16rpx;
+}
+
+.permission-item {
+  display: flex;
+  align-items: center;
+  background: #E8F5E9;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.permission-icon {
+  color: #27AE60;
+  font-size: 24rpx;
+  margin-right: 8rpx;
+}
+
+.permission-text {
+  font-size: 24rpx;
+  color: #27AE60;
+}
+
+.invite-actions {
+  display: flex;
+  gap: 24rpx;
+}
+
+.btn-reject {
+  flex: 1;
+  height: 88rpx;
+  background: #F5F7FA;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  color: #7F8C8D;
+}
+
+.btn-accept {
+  flex: 2;
+  height: 88rpx;
+  background: linear-gradient(135deg, #4A90D9, #5AC8A8);
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.empty-state {
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #7F8C8D;
+}

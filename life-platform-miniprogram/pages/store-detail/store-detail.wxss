@@ -1,0 +1,158 @@
+.container {
+  padding-bottom: 40rpx;
+}
+
+.banner-swiper {
+  height: 400rpx;
+}
+
+.banner-swiper image {
+  width: 100%;
+  height: 100%;
+}
+
+.store-info-card {
+  margin-top: -40rpx;
+  position: relative;
+  z-index: 10;
+}
+
+.store-header {
+  margin-bottom: 32rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.store-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.store-name {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.store-tags {
+  display: flex;
+  gap: 12rpx;
+}
+
+.store-rating {
+  display: flex;
+  gap: 24rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.store-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 0;
+}
+
+.contact-item .icon {
+  font-size: 32rpx;
+}
+
+.contact-item .text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  text-decoration: underline;
+}
+
+.contact-item .arrow {
+  color: #ccc;
+  font-size: 28rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.service-item {
+  display: flex;
+  gap: 24rpx;
+  align-items: center;
+  padding: 24rpx;
+  background: #f8f9fa;
+  border-radius: 24rpx;
+}
+
+.service-image {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 16rpx;
+}
+
+.service-info {
+  flex: 1;
+}
+
+.service-name {
+  font-weight: 600;
+  font-size: 30rpx;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.service-desc {
+  font-size: 24rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.service-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.service-price {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #ff6b6b;
+}
+
+.service-original {
+  font-size: 24rpx;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.service-sales {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: auto;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}

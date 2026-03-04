@@ -1,0 +1,37 @@
+<view class="container">
+  <!-- 服务列表 -->
+  <view class="service-list" wx:if="{{services.length > 0}}">
+    <view class="service-item" wx:for="{{services}}" wx:key="id">
+      <image class="service-image" src="{{item.image || '/images/default.png'}}" mode="aspectFill"/>
+      <view class="service-info">
+        <text class="service-name">{{item.name}}</text>
+        <text class="service-desc">{{item.description}}</text>
+        <view class="service-price">
+          <text class="price">¥{{item.price}}</text>
+          <text class="original-price" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+        </view>
+        <view class="service-status">
+          <text class="status {{item.status === 1 ? 'online' : 'offline'}}">{{item.status === 1 ? '已上架' : '已下架'}}</text>
+        </view>
+      </view>
+      <view class="service-actions">
+        <view class="action-btn edit" bindtap="editService" data-id="{{item.id}}">编辑</view>
+        <view class="action-btn toggle {{item.status === 1 ? 'offline' : 'online'}}" bindtap="toggleStatus" data-id="{{item.id}}" data-status="{{item.status}}">
+          {{item.status === 1 ? '下架' : '上架'}}
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{services.length === 0 && !loading}}">
+    <text class="empty-icon">📦</text>
+    <text class="empty-text">暂无服务</text>
+    <text class="empty-subtext">点击右下角添加新服务</text>
+  </view>
+  
+  <!-- 添加按钮 -->
+  <view class="fab-btn" bindtap="addService">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

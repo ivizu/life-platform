@@ -1,0 +1,85 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-main">
+      <view class="header-text">
+        <text class="header-subtitle">探索身边的优质生活服务</text>
+      </view>
+      <view class="nearby-btn" bindtap="goToNearbyStores">
+        <text>附近的店</text>
+        <text class="arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类筛选 -->
+  <scroll-view class="filter-bar" scroll-x enable-flex>
+    <view class="filter-btn {{currentFilter === 'all' ? 'active' : ''}}" bindtap="filterSquare" data-type="all">全部</view>
+    <view class="filter-btn {{currentFilter === 'food' ? 'active' : ''}}" bindtap="filterSquare" data-type="food">美食</view>
+    <view class="filter-btn {{currentFilter === 'drink' ? 'active' : ''}}" bindtap="filterSquare" data-type="drink">饮品</view>
+    <view class="filter-btn {{currentFilter === 'fitness' ? 'active' : ''}}" bindtap="filterSquare" data-type="fitness">健身</view>
+    <view class="filter-btn {{currentFilter === 'beauty' ? 'active' : ''}}" bindtap="filterSquare" data-type="beauty">美容</view>
+  </scroll-view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 评价列表 -->
+  <view class="review-list" wx:if="{{!loading}}">
+    <block wx:if="{{reviews.length > 0}}">
+      <view class="review-item" wx:for="{{reviews}}" wx:key="id" bindtap="showReviewDetail" data-id="{{item.id}}">
+        <view class="review-header">
+          <image class="review-avatar" src="{{item.avatar}}" mode="aspectFill"/>
+          <view class="review-user-info">
+            <text class="review-user">{{item.user}}</text>
+            <view class="rating">
+              <text wx:for="{{item.ratingStars}}" wx:key="*this">★</text>
+            </view>
+          </view>
+          <text class="review-time">{{item.time}}</text>
+        </view>
+
+        <view class="review-content">{{item.content}}</view>
+
+        <!-- 评价图片 -->
+        <view class="review-images" wx:if="{{item.hasImages}}">
+          <image wx:for="{{item.imageList}}" wx:key="*this" src="{{item}}" mode="aspectFill" binderror="imageError"/>
+        </view>
+
+        <!-- 关联门店/商品卡片 -->
+        <view class="store-card" wx:if="{{item.store}}" catchtap="showStoreDetail" data-id="{{item.storeId}}">
+          <image src="{{item.store.logo}}" mode="aspectFill" binderror="imageError"/>
+          <view class="store-info">
+            <text class="store-name">{{item.store.name}}</text>
+            <view class="store-meta">
+              <text class="rating">★ {{item.store.rating}}</text>
+              <text>{{item.store.distance}}km</text>
+              <text>月销{{item.store.monthlySales}}</text>
+            </view>
+          </view>
+          <text class="arrow">></text>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="review-actions">
+          <view class="review-action {{item.liked ? 'active' : ''}}" catchtap="toggleLike" data-id="{{item.id}}">
+            <text>👍 {{item.likes}}</text>
+          </view>
+          <view class="review-action" catchtap="showReviewDetail" data-id="{{item.id}}">
+            <text>💬 评论</text>
+          </view>
+          <view class="review-action" catchtap="shareReview" data-id="{{item.id}}">
+            <text>↗️ 分享</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{reviews.length === 0}}">
+      <text>暂无评价</text>
+    </view>
+  </view>
+</view>

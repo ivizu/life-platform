@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="invite-card" wx:if="{{invite}}">
+    <view class="invite-header">
+      <text class="invite-icon">📩</text>
+      <text class="invite-title">店铺邀请</text>
+    </view>
+    
+    <view class="invite-content">
+      <text class="invite-text"><text class="highlight">{{invite.merchantName}}</text> 邀请您成为</text>
+      <text class="invite-role">{{invite.role}}</text>
+      
+      <view class="permission-preview">
+        <text class="preview-title">您将获得以下权限：</text>
+        <view class="permission-list">
+          <view class="permission-item" wx:if="{{invite.permissions.verify}}">
+            <text class="permission-icon">✓</text>
+            <text class="permission-text">核销订单</text>
+          </view>
+          <view class="permission-item" wx:if="{{invite.permissions.manageService}}">
+            <text class="permission-icon">✓</text>
+            <text class="permission-text">管理服务</text>
+          </view>
+          <view class="permission-item" wx:if="{{invite.permissions.manageFinance}}">
+            <text class="permission-icon">✓</text>
+            <text class="permission-text">财务退款</text>
+          </view>
+          <view class="permission-item" wx:if="{{!invite.permissions.verify && !invite.permissions.manageService && !invite.permissions.manageFinance}}">
+            <text class="permission-text">基础查看权限</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="invite-actions">
+      <view class="btn-reject" bindtap="rejectInvite">拒绝</view>
+      <view class="btn-accept" bindtap="acceptInvite">接受邀请</view>
+    </view>
+  </view>
+  
+  <view class="empty-state" wx:else>
+    <text class="empty-text">暂无邀请</text>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "操作日志",
+  "navigationBarBackgroundColor": "#e8f4f8",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true
+}

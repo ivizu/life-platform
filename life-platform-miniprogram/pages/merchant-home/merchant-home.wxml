@@ -1,0 +1,94 @@
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <!-- 未入驻状态 -->
+  <view class="empty-state" wx:elif="{{!isMerchant}}">
+    <view class="empty-illustration">
+      <text class="empty-icon">🏪</text>
+    </view>
+    <text class="empty-title">您还没有入驻商家</text>
+    <text class="empty-desc">入驻后可管理服务、订单、会员等功能</text>
+    <view class="btn-primary" bindtap="goToRegister">立即入驻</view>
+  </view>
+
+  <!-- 已入驻状态 - 店铺列表 -->
+  <block wx:else>
+    <!-- 页面标题 -->
+    <view class="page-header">
+      <text class="page-title">我的店铺</text>
+      <text class="page-subtitle">共 {{merchantList.length}} 家门店</text>
+    </view>
+
+    <!-- 店铺卡片列表 -->
+    <view class="store-list">
+      <view 
+        class="store-card" 
+        wx:for="{{merchantList}}" 
+        wx:key="id"
+        bindtap="goToStoreDetail"
+        data-id="{{item.id}}"
+      >
+        <!-- 左侧Logo和状态 -->
+        <view class="store-left">
+          <view class="logo-wrap">
+            <image class="store-logo" src="{{item.logo || '/images/default-logo.png'}}" mode="aspectFill"/>
+            <view class="status-dot status-{{item.status}}"></view>
+          </view>
+        </view>
+        
+        <!-- 中间信息 -->
+        <view class="store-middle">
+          <!-- 第一行：店名 + 评分 -->
+          <view class="store-row">
+            <text class="store-name">{{item.name || item.store_name || '未命名店铺'}}</text>
+            <view class="store-rating">
+              <text class="rating-star">★</text>
+              <text class="rating-value">{{item.rating || 5.0}}</text>
+            </view>
+          </view>
+          
+          <!-- 第二行：地址 + 距离 -->
+          <view class="store-row meta">
+            <text class="meta-text">📍 {{item.address || '暂无地址'}}</text>
+            <text class="meta-text distance" wx:if="{{item.distance}}">{{item.distance}}km</text>
+          </view>
+          
+          <!-- 第三行：会员数 + 员工数 -->
+          <view class="store-row stats">
+            <view class="mini-stat">
+              <text class="mini-value">{{item.memberCount || 0}}</text>
+              <text class="mini-label">会员</text>
+            </view>
+            <view class="mini-stat">
+              <text class="mini-value">{{item.employeeCount || 0}}</text>
+              <text class="mini-label">员工</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 右侧营收 -->
+        <view class="store-right">
+          <view class="revenue-main">
+            <text class="revenue-label">7天</text>
+            <text class="revenue-value">¥{{item.revenue7d || 0}}</text>
+          </view>
+          <view class="revenue-sub">
+            <text class="revenue-label-small">30天 ¥{{item.revenue30d || 0}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 添加新店铺 -->
+    <view class="add-store-section">
+      <view class="add-store-btn" bindtap="goToRegister">
+        <text class="add-icon">+</text>
+        <text class="add-text">添加新店铺</text>
+      </view>
+    </view>
+  </block>
+</view>

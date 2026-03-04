@@ -1,0 +1,78 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">添加员工</text>
+  </view>
+
+  <view class="form-section">
+    <!-- 角色名称 -->
+    <view class="form-item">
+      <text class="form-label">角色名称 <text class="required">*</text></text>
+      <view class="role-select">
+        <view class="role-option {{roleType === 'manager' ? 'active' : ''}}" bindtap="selectRole" data-type="manager">
+          <text class="role-name">主管</text>
+          <text class="role-desc">可管理店铺所有功能</text>
+        </view>
+        <view class="role-option {{roleType === 'staff' ? 'active' : ''}}" bindtap="selectRole" data-type="staff">
+          <text class="role-name">店员</text>
+          <text class="role-desc">可核销订单和查看数据</text>
+        </view>
+        <view class="role-option {{roleType === 'custom' ? 'active' : ''}}" bindtap="selectRole" data-type="custom">
+          <text class="role-name">自定义</text>
+          <text class="role-desc">自定义角色名称和权限</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 自定义角色名称 -->
+    <view class="form-item" wx:if="{{roleType === 'custom'}}">
+      <text class="form-label">自定义角色名称 <text class="required">*</text></text>
+      <input class="form-input" placeholder="例如：收银员、店长" value="{{employee.roleName}}" bindinput="onRoleNameInput"/>
+    </view>
+
+    <!-- 权限设置 -->
+    <view class="form-item">
+      <text class="form-label">权限设置</text>
+      <view class="permission-list">
+        <view class="permission-item" bindtap="togglePermission" data-key="verify">
+          <view class="permission-checkbox {{employee.permissions.verify ? 'checked' : ''}}">
+            <text class="check-icon" wx:if="{{employee.permissions.verify}}">✓</text>
+          </view>
+          <view class="permission-info">
+            <text class="permission-name">核销订单</text>
+            <text class="permission-desc">可扫码核销用户订单</text>
+          </view>
+        </view>
+        <view class="permission-item" bindtap="togglePermission" data-key="manageService">
+          <view class="permission-checkbox {{employee.permissions.manageService ? 'checked' : ''}}">
+            <text class="check-icon" wx:if="{{employee.permissions.manageService}}">✓</text>
+          </view>
+          <view class="permission-info">
+            <text class="permission-name">管理服务</text>
+            <text class="permission-desc">可添加、编辑、删除服务</text>
+          </view>
+        </view>
+        <view class="permission-item" bindtap="togglePermission" data-key="manageFinance">
+          <view class="permission-checkbox {{employee.permissions.manageFinance ? 'checked' : ''}}">
+            <text class="check-icon" wx:if="{{employee.permissions.manageFinance}}">✓</text>
+          </view>
+          <view class="permission-info">
+            <text class="permission-name">财务退款</text>
+            <text class="permission-desc">可操作退款和查看财务数据</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 员工手机号 -->
+    <view class="form-item">
+      <text class="form-label">员工手机号 <text class="required">*</text></text>
+      <input class="form-input" type="number" placeholder="请输入员工手机号" value="{{employee.phone}}" bindinput="onPhoneInput" maxlength="11"/>
+      <text class="form-tip">员工将通过手机号接收邀请</text>
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="btn-section">
+    <button class="btn-save {{!canSave ? 'disabled' : ''}}" bindtap="sendInvite">发送邀请</button>
+  </view>
+</view>

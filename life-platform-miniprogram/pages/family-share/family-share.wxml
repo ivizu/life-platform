@@ -1,0 +1,112 @@
+<view class="container">
+  <!-- 页面说明 -->
+  <view class="page-tips">
+    <text class="tips-icon">💡</text>
+    <text class="tips-text">与家人共享您的会员卡和余额，让家人也能享受会员权益</text>
+  </view>
+
+  <!-- 共享列表 -->
+  <view class="share-list" wx:if="{{shares.length > 0}}">
+    <view class="section-title">当前共享</view>
+    <view class="share-card" wx:for="{{shares}}" wx:key="id">
+      <view class="share-info">
+        <view class="member-row">
+          <text class="member-name">{{item.member_name}}</text>
+          <text class="member-relation">({{item.member_relation}})</text>
+        </view>
+        <text class="shop-name">{{item.shop_name}}</text>
+        <text class="share-type">{{item.share_type === 'membership' ? '会员卡' : '余额'}}</text>
+      </view>
+      <text class="cancel-btn" bindtap="cancelShare" data-share="{{item}}">取消共享</text>
+    </view>
+  </view>
+
+  <!-- 可共享资源 -->
+  <view class="resource-section">
+    <view class="section-title">可共享的权益</view>
+
+    <!-- 会员卡 -->
+    <view class="resource-group" wx:if="{{resources.memberships.length > 0}}">
+      <text class="group-title">会员卡</text>
+      <view class="resource-list">
+        <view class="resource-item" wx:for="{{resources.memberships}}" wx:key="shop_id">
+          <text class="resource-name">{{item.shop_name}}</text>
+          <text class="resource-value">{{item.level}}会员 ({{item.discount}}折)</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 余额 -->
+    <view class="resource-group" wx:if="{{resources.balances.length > 0}}">
+      <text class="group-title">账户余额</text>
+      <view class="resource-list">
+        <view class="resource-item" wx:for="{{resources.balances}}" wx:key="shop_id">
+          <text class="resource-name">{{item.shop_name}}</text>
+          <text class="resource-value">¥{{item.platform_balance + item.gift_balance}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-resources" wx:if="{{resources.memberships.length === 0 && resources.balances.length === 0}}">
+      <text class="empty-text">您还没有可共享的权益</text>
+      <text class="empty-subtext">开通会员卡或充值后可以进行共享</text>
+    </view>
+  </view>
+
+  <!-- 添加共享按钮 -->
+  <view class="btn-section" wx:if="{{members.length > 0 && (resources.memberships.length > 0 || resources.balances.length > 0)}}">
+    <button class="btn-add" bindtap="showAddModal">添加共享</button>
+  </view>
+</view>
+
+<!-- 添加共享弹窗 -->
+<view class="modal" wx:if="{{showAddModal}}">
+  <view class="modal-mask" bindtap="hideModal"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">添加共享</text>
+      <text class="modal-close" bindtap="hideModal">×</text>
+    </view>
+    <view class="modal-body">
+      <!-- 选择成员 -->
+      <view class="form-item">
+        <text class="form-label">选择家庭成员 <text class="required">*</text></text>
+        <picker mode="selector" range="{{members}}" range-key="name" bindchange="onSelectMember">
+          <view class="form-picker {{selectedMemberName ? '' : 'placeholder'}}">
+            {{selectedMemberName || '请选择家庭成员'}}
+          </view>
+        </picker>
+      </view>
+
+      <!-- 选择类型 -->
+      <view class="form-item">
+        <text class="form-label">共享类型 <text class="required">*</text></text>
+        <view class="type-selector">
+          <view class="type-item {{form.resourceType === 'membership' ? 'active' : ''}}" bindtap="onSelectResourceType" data-type="membership" wx:if="{{resources.memberships.length > 0}}">
+            <text class="type-icon">💳</text>
+            <text class="type-name">会员卡</text>
+          </view>
+          <view class="type-item {{form.resourceType === 'balance' ? 'active' : ''}}" bindtap="onSelectResourceType" data-type="balance" wx:if="{{resources.balances.length > 0}}">
+            <text class="type-icon">💰</text>
+            <text class="type-name">余额</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 选择门店 -->
+      <view class="form-item" wx:if="{{form.resourceType}}">
+        <text class="form-label">选择门店 <text class="required">*</text></text>
+        <picker mode="selector" range="{{form.resourceType === 'membership' ? resources.memberships : resources.balances}}" range-key="shop_name" bindchange="onSelectResource">
+          <view class="form-picker {{selectedShopName ? '' : 'placeholder'}}">
+            {{selectedShopName || '请选择门店'}}
+          </view>
+        </picker>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="btn-cancel" bindtap="hideModal">取消</button>
+      <button class="btn-confirm" bindtap="createShare">确认共享</button>
+    </view>
+  </view>
+</view>

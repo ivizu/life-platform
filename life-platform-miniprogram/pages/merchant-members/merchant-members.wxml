@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">会员管理</text>
+    <text class="page-subtitle">管理您的会员</text>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-card">
+    <view class="stat-item">
+      <text class="stat-value">{{stats.total || 0}}</text>
+      <text class="stat-label">总会员</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{stats.today || 0}}</text>
+      <text class="stat-label">今日新增</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{stats.week || 0}}</text>
+      <text class="stat-label">本周新增</text>
+    </view>
+  </view>
+
+  <!-- 会员列表 -->
+  <view class="member-list" wx:if="{{members.length > 0}}">
+    <view class="member-card" wx:for="{{members}}" wx:key="id">
+      <image class="member-avatar" src="{{item.avatar || '/images/default-avatar.png'}}" mode="aspectFill"/>
+      <view class="member-info">
+        <text class="member-name">{{item.nickname || '未命名'}}</text>
+        <text class="member-phone">{{item.phone || '暂无电话'}}</text>
+        <view class="member-stats">
+          <text class="stat">余额 ¥{{item.balance || 0}}</text>
+          <text class="stat">积分 {{item.points || 0}}</text>
+          <text class="stat">等级 {{item.level || 1}}</text>
+        </view>
+      </view>
+      <view class="member-actions">
+        <view class="action-btn recharge" bindtap="recharge" data-id="{{item.id}}">充值</view>
+        <view class="action-btn detail" bindtap="viewDetail" data-id="{{item.id}}">详情</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <image class="empty-image" src="/images/empty.png" mode="aspectFit"/>
+    <text class="empty-title">暂无会员</text>
+    <text class="empty-desc">会员将通过消费自动加入</text>
+  </view>
+</view>

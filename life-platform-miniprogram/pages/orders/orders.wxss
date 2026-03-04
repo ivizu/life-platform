@@ -1,0 +1,66 @@
+.container {
+  padding-bottom: 40rpx;
+}
+
+.order-list {
+  padding: 24rpx;
+}
+
+.order-item {
+  position: relative;
+  display: flex;
+  gap: 24rpx;
+  padding: 32rpx;
+  background: #fff;
+  margin-bottom: 24rpx;
+  border-radius: 32rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0,0,0,0.08);
+}
+
+.order-image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 24rpx;
+}
+
+.order-info {
+  flex: 1;
+}
+
+.order-title {
+  font-weight: 600;
+  font-size: 30rpx;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.order-store {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.from-tag {
+  color: #ff9800;
+  font-size: 22rpx;
+  margin-left: 8rpx;
+}
+
+.order-price {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ff6b6b;
+  display: block;
+}
+
+.order-time {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-top: 8rpx;
+}
+
+.order-actions {
+  margin-top: 16rpx;
+}

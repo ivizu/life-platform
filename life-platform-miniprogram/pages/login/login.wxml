@@ -1,0 +1,103 @@
+<view class="container">
+  <view class="login-header">
+    <view class="logo">🏪</view>
+    <text class="title">本地生活</text>
+    <text class="subtitle">发现身边的优质生活服务</text>
+  </view>
+
+  <view class="login-content">
+    <!-- ========== 第一步：微信一键登录 ========== -->
+    <block wx:if="{{step === 1}}">
+      <view class="login-step">
+        <view class="step-icon">🔐</view>
+        <text class="step-title">微信一键登录</text>
+        <text class="step-desc">点击按钮快速登录，无需填写繁琐信息</text>
+        
+        <button class="btn-wechat-login" bindtap="onWechatLogin">
+          <text class="icon">🤝</text>
+          <text>微信一键登录</text>
+        </button>
+      </view>
+    </block>
+
+    <!-- ========== 第二步：绑定手机号 ========== -->
+    <block wx:if="{{step === 2}}">
+      <view class="login-step">
+        <view class="step-icon">📱</view>
+        <text class="step-title">绑定手机号</text>
+        <text class="step-desc">绑定手机号用于订单通知和会员服务</text>
+        
+        <view class="phone-section">
+          <button 
+            class="phone-btn" 
+            open-type="getPhoneNumber" 
+            bind:getphonenumber="onGetPhoneNumber"
+          >
+            <text class="icon">📞</text>
+            <text>授权微信手机号</text>
+          </button>
+        </view>
+        
+        <view class="skip-section">
+          <text class="skip-link" bindtap="skipBindPhone">暂时跳过 ></text>
+        </view>
+      </view>
+    </block>
+
+    <!-- ========== 第三步：设置头像和昵称 ========== -->
+    <block wx:if="{{step === 3}}">
+      <view class="login-step">
+        <view class="step-icon">👤</view>
+        <text class="step-title">完善个人信息</text>
+        <text class="step-desc">设置您的头像和昵称，展示给其他用户</text>
+        
+        <!-- 头像选择 -->
+        <view class="avatar-section">
+          <view class="avatar-display">
+            <image class="avatar" src="{{avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"/>
+          </view>
+          <view class="avatar-options">
+            <button class="avatar-option-btn wechat" bindtap="useWechatAvatar">
+              <text class="option-icon">🤝</text>
+              <text class="option-text">使用微信头像</text>
+            </button>
+            <button class="avatar-option-btn upload" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+              <text class="option-icon">📷</text>
+              <text class="option-text">上传头像</text>
+            </button>
+          </view>
+        </view>
+
+        <!-- 昵称输入 -->
+        <view class="input-section">
+          <view class="input-item">
+            <text class="input-label">昵称</text>
+            <input 
+              type="nickname" 
+              class="input" 
+              placeholder="请输入昵称" 
+              value="{{nickName}}"
+              bind:input="onInputNickName"
+            />
+          </view>
+        </view>
+        
+        <button class="btn-save {{!avatarUrl && !nickName ? 'disabled' : ''}}" bindtap="saveProfile">
+          <text>保存并进入</text>
+        </button>
+        
+        <view class="skip-section">
+          <text class="skip-link" bindtap="skipSetProfile">跳过 ></text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 底部协议 -->
+    <view class="login-tips">
+      <text>登录即表示您同意</text>
+      <text class="link" bindtap="showAgreement">《用户协议》</text>
+      <text>和</text>
+      <text class="link" bindtap="showPrivacy">《隐私政策》</text>
+    </view>
+  </view>
+</view>

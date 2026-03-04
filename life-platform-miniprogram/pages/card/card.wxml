@@ -1,0 +1,72 @@
+<view class="container">
+  <!-- 统计卡片 -->
+  <view class="card stats-card">
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{totalBalance}}</text>
+        <text class="stat-label">平台总余额</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{totalBalance}}</text>
+        <text class="stat-label">门店余额总额</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{totalMonthly}}</text>
+        <text class="stat-label">30天消费总额</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索和排序 -->
+  <view class="card filter-card">
+    <view class="filter-row">
+      <picker bindchange="sortStores" value="{{sortIndex}}" range="{{sortOptions}}">
+        <view class="picker">
+          {{sortOptions[sortIndex]}} <text class="arrow">▼</text>
+        </view>
+      </picker>
+      <input class="search-input" placeholder="搜索门店..." bindinput="searchStores"/>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 门店列表 -->
+  <view class="store-list" wx:if="{{!loading}}">
+    <block wx:if="{{stores.length > 0}}">
+      <view class="store-list-item" wx:for="{{stores}}" wx:key="id" bindtap="showStoreDetail" data-id="{{item.id}}">
+        <image class="store-logo" src="{{item.displayLogo}}" mode="aspectFill" binderror="imageError" data-index="{{index}}"/>
+        <view class="store-info">
+          <view class="store-name-row">
+            <text class="store-name">{{item.displayName}}</text>
+            <text class="rating">★ {{item.displayRating}}</text>
+          </view>
+          <view class="store-meta">
+            <text>{{item.displayDistance}}km</text>
+            <text>{{item.displayLevel}}</text>
+          </view>
+          <view class="action-btns">
+            <button class="action-btn action-btn-primary" size="mini" catchtap="showRecharge" data-id="{{item.id}}">充值</button>
+            <button class="action-btn action-btn-secondary" size="mini" catchtap="showRecords" data-id="{{item.id}}">记录</button>
+          </view>
+        </view>
+        <view class="store-balance">
+          <text class="balance-amount">¥{{item.displayBalance}}</text>
+          <text class="balance-label">余额</text>
+          <text class="consumption">30天消费 ¥{{item.displayConsumption}}</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{showEmpty}}">
+      <text class="empty-icon">💳</text>
+      <text class="empty-title">暂无会员卡</text>
+      <text class="empty-desc">去附近的店看看吧，充值即可成为会员</text>
+      <button class="empty-btn" bindtap="goToNearbyStores">去发现好店</button>
+    </view>
+  </view>
+</view>

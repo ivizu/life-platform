@@ -1,0 +1,79 @@
+<view class="container">
+  <!-- 仪表盘数据 -->
+  <view class="stats-section">
+    <view class="stat-card" bindtap="goToMerchants">
+      <text class="stat-value">{{stats.merchantCount}}</text>
+      <text class="stat-label">入驻商家</text>
+    </view>
+    <view class="stat-card" bindtap="goToPendingMerchants">
+      <text class="stat-value">{{stats.pendingMerchantCount}}</text>
+      <text class="stat-label">待审核</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.userCount}}</text>
+      <text class="stat-label">注册用户</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.orderCount}}</text>
+      <text class="stat-label">总订单</text>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="card menu-card">
+    <view class="menu-title">快捷入口</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="goToPendingMerchants">
+        <view class="menu-icon-wrapper coral">
+          <text class="menu-icon">⏳</text>
+        </view>
+        <view class="menu-content">
+          <text class="menu-text">待审核商家</text>
+          <text class="menu-desc">{{stats.pendingMerchantCount}} 个待审核</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goToMerchants">
+        <view class="menu-icon-wrapper mint">
+          <text class="menu-icon">🏪</text>
+        </view>
+        <view class="menu-content">
+          <text class="menu-text">商家管理</text>
+          <text class="menu-desc">查看所有商家</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goToUsers">
+        <view class="menu-icon-wrapper lavender">
+          <text class="menu-icon">👥</text>
+        </view>
+        <view class="menu-content">
+          <text class="menu-text">用户管理</text>
+          <text class="menu-desc">查看注册用户</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近待审核商家 -->
+  <view class="card" wx:if="{{pendingMerchants.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">最近待审核</text>
+      <text class="section-more" bindtap="goToPendingMerchants">查看全部 ›</text>
+    </view>
+    <view class="merchant-list">
+      <view class="merchant-item" wx:for="{{pendingMerchants}}" wx:key="id" bindtap="auditMerchant" data-id="{{item.id}}">
+        <image class="merchant-logo" src="{{item.logo || '/images/default-shop.png'}}" mode="aspectFill"/>
+        <view class="merchant-info">
+          <text class="merchant-name">{{item.name}}</text>
+          <text class="merchant-phone">{{item.ownerPhone || '暂无电话'}}</text>
+        </view>
+        <view class="audit-btns">
+          <view class="btn-reject" catchtap="rejectMerchant" data-id="{{item.id}}">拒绝</view>
+          <view class="btn-approve" catchtap="approveMerchant" data-id="{{item.id}}">通过</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

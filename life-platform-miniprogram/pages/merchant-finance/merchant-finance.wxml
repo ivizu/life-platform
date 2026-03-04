@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">财务管理</text>
+    <text class="page-subtitle">查看收入明细和提现</text>
+  </view>
+
+  <!-- 营收概览 -->
+  <view class="overview-card">
+    <view class="overview-item">
+      <text class="overview-label">7天营收</text>
+      <text class="overview-value">¥{{finance.revenue7d || 0}}</text>
+    </view>
+    <view class="overview-item">
+      <text class="overview-label">30天营收</text>
+      <text class="overview-value">¥{{finance.revenue30d || 0}}</text>
+    </view>
+    <view class="overview-item">
+      <text class="overview-label">总营收</text>
+      <text class="overview-value">¥{{finance.totalRevenue || 0}}</text>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="menu-section">
+    <view class="menu-list">
+      <view class="menu-item" bindtap="viewIncome">
+        <text class="menu-icon">💰</text>
+        <text class="menu-text">收入明细</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="viewWithdraw">
+        <text class="menu-icon">🏦</text>
+        <text class="menu-text">提现管理</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="viewRefund">
+        <text class="menu-icon">🔄</text>
+        <text class="menu-text">退款管理</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近交易 -->
+  <view class="section">
+    <view class="section-title">最近交易</view>
+    <view class="transaction-list" wx:if="{{transactions.length > 0}}">
+      <view class="transaction-item" wx:for="{{transactions}}" wx:key="id">
+        <view class="transaction-info">
+          <text class="transaction-type">{{item.type}}</text>
+          <text class="transaction-time">{{item.time}}</text>
+        </view>
+        <text class="transaction-amount {{item.amount > 0 ? 'income' : 'expense'}}">{{item.amount > 0 ? '+' : ''}}{{item.amount}}</text>
+      </view>
+    </view>
+    <view class="empty-state" wx:else>
+      <text class="empty-text">暂无交易记录</text>
+    </view>
+  </view>
+</view>

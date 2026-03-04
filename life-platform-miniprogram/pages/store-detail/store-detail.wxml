@@ -1,0 +1,88 @@
+<view class="container">
+  <!-- 轮播图 -->
+  <swiper class="banner-swiper" indicator-dots autoplay circular wx:if="{{bannerImages.length > 0}}">
+    <swiper-item wx:for="{{bannerImages}}" wx:key="*this">
+      <image src="{{item}}" mode="aspectFill" binderror="imageError" data-index="{{index}}"/>
+    </swiper-item>
+  </swiper>
+
+  <!-- 门店信息 -->
+  <view class="card store-info-card">
+    <view class="store-header">
+      <view class="store-title">
+        <text class="store-name">{{storeName}}</text>
+        <view class="store-tags">
+          <text class="tag tag-success">{{shareStatus}}</text>
+        </view>
+      </view>
+      <view class="store-rating">
+        <text class="rating">★ {{storeRating}}</text>
+        <text class="distance">{{storeDistance}}km</text>
+        <text class="sales">月销{{storeSales}}</text>
+      </view>
+    </view>
+
+    <view class="store-contact">
+      <view class="contact-item" bindtap="navigate">
+        <text class="icon">📍</text>
+        <text class="text">{{storeAddress}}</text>
+        <text class="arrow">></text>
+      </view>
+      <view class="contact-item" bindtap="callPhone">
+        <text class="icon">📞</text>
+        <text class="text">{{storePhone}}</text>
+        <text class="arrow">></text>
+      </view>
+      <view class="contact-item">
+        <text class="icon">🕐</text>
+        <text class="text">{{businessHours}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 服务列表 -->
+  <view class="card">
+    <view class="section-header">
+      <text class="section-title">门店服务</text>
+      <button class="action-btn action-btn-primary" size="mini" bindtap="showRecharge">充值</button>
+    </view>
+    <view class="service-list">
+      <view class="service-item" wx:for="{{products}}" wx:key="id" bindtap="showServiceDetail" data-id="{{item.id}}">
+        <image class="service-image" src="{{item.displayImage}}" mode="aspectFill"/>
+        <view class="service-info">
+          <text class="service-name">{{item.name}}</text>
+          <text class="service-desc">{{item.displayDesc}}</text>
+          <view class="service-price-row">
+            <text class="service-price">¥{{item.price}}</text>
+            <text class="service-original">¥{{item.displayOriginal}}</text>
+            <text class="service-sales">已售{{item.displaySales}}</text>
+          </view>
+        </view>
+        <button class="action-btn action-btn-primary" size="mini" catchtap="buyService" data-id="{{item.id}}">购买</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评价列表 -->
+  <view class="card">
+    <view class="section-header">
+      <text class="section-title">门店评价 ({{reviews.length}})</text>
+      <text class="rating">★ {{avgRating}}</text>
+    </view>
+    <view class="review-list">
+      <view class="review-item" wx:for="{{reviews}}" wx:key="id">
+        <view class="review-header">
+          <image class="review-avatar" src="{{item.displayAvatar}}" mode="aspectFill" binderror="imageError" data-index="{{index}}"/>
+          <view class="review-user-info">
+            <text class="review-user">{{item.displayUser}}</text>
+            <view class="rating">
+              <text wx:for="{{item.ratingStars}}" wx:key="*this">★</text>
+            </view>
+          </view>
+          <text class="review-time">{{item.displayTime}}</text>
+        </view>
+        <view class="review-content">{{item.displayContent}}</view>
+      </view>
+    </view>
+  </view>
+</view>

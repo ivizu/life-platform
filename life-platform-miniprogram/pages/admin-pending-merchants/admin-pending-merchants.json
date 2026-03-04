@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "待审核商家",
+  "navigationBarBackgroundColor": "#98D8C8",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true
+}

@@ -1,0 +1,39 @@
+<view class="container">
+  <!-- 筛选栏 -->
+  <scroll-view class="filter-bar" scroll-x enable-flex>
+    <view class="filter-btn {{currentFilter === 'all' ? 'active' : ''}}" bindtap="filterOrders" data-type="all">全部</view>
+    <view class="filter-btn {{currentFilter === 'unpaid' ? 'active' : ''}}" bindtap="filterOrders" data-type="unpaid">待付款</view>
+    <view class="filter-btn {{currentFilter === 'unused' ? 'active' : ''}}" bindtap="filterOrders" data-type="unused">待使用</view>
+    <view class="filter-btn {{currentFilter === 'pending_review' ? 'active' : ''}}" bindtap="filterOrders" data-type="pending_review">待评价</view>
+    <view class="filter-btn {{currentFilter === 'refunded' ? 'active' : ''}}" bindtap="filterOrders" data-type="refunded">已退款</view>
+  </scroll-view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list" wx:if="{{!loading}}">
+    <block wx:if="{{orders.length > 0}}">
+      <view class="order-item" wx:for="{{orders}}" wx:key="id" bindtap="showOrderDetail" data-id="{{item.id}}">
+        <view class="corner-tag {{item.cornerClass}}">{{item.cornerTag}}</view>
+        <image class="order-image" src="{{item.displayImage}}" mode="aspectFill" binderror="imageError" data-index="{{index}}"/>
+        <view class="order-info">
+          <text class="order-title">{{item.displayTitle}}</text>
+          <text class="order-store">{{item.displayStore}}<text wx:if="{{item.from}}" class="from-tag">(来自:{{item.from}})</text></text>
+          <text class="order-price">¥{{item.displayPrice}}</text>
+          <text class="order-time">{{item.displayTime}}</text>
+          <view class="order-actions" wx:if="{{item.actionBtn}}">
+            <button class="action-btn action-btn-primary" size="mini" catchtap="{{item.actionTap}}" data-id="{{item.id}}">{{item.actionBtn}}</button>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{showEmpty}}">
+      <text>暂无订单</text>
+    </view>
+  </view>
+</view>

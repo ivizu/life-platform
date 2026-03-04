@@ -1,0 +1,176 @@
+.container {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding-bottom: 160rpx;
+}
+
+.page-header {
+  padding: 30rpx 32rpx;
+  background: #e8f4f8;
+}
+
+.page-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333333;
+}
+
+.form-section {
+  padding: 24rpx;
+}
+
+.form-item {
+  margin-bottom: 40rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 16rpx;
+  font-weight: 500;
+}
+
+.required {
+  color: #E74C3C;
+}
+
+.form-input {
+  width: 100%;
+  height: 88rpx;
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: #333333;
+  box-sizing: border-box;
+}
+
+.form-tip {
+  display: block;
+  font-size: 24rpx;
+  color: #7F8C8D;
+  margin-top: 12rpx;
+}
+
+/* 角色选择 */
+.role-select {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.role-option {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  border: 2rpx solid transparent;
+}
+
+.role-option.active {
+  border-color: #4A90D9;
+  background: #E8F4FD;
+}
+
+.role-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.role-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #7F8C8D;
+}
+
+/* 权限列表 */
+.permission-list {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.permission-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.permission-item:last-child {
+  border-bottom: none;
+}
+
+.permission-checkbox {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  border: 2rpx solid #BDC3C7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.permission-checkbox.checked {
+  background: #4A90D9;
+  border-color: #4A90D9;
+}
+
+.check-icon {
+  color: #FFFFFF;
+  font-size: 28rpx;
+}
+
+.permission-info {
+  flex: 1;
+}
+
+.permission-name {
+  display: block;
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.permission-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #7F8C8D;
+}
+
+.btn-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx 32rpx;
+  background: #FFFFFF;
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.06);
+}
+
+.btn-save {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #4A90D9, #5AC8A8);
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+  border: none;
+}
+
+.btn-save.disabled {
+  opacity: 0.5;
+}
+
+.btn-save::after {
+  border: none;
+}

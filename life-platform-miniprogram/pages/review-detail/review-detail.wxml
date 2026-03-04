@@ -1,0 +1,96 @@
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 评价内容 -->
+  <block wx:if="{{!loading && review}}">
+    <!-- 评价头部 -->
+    <view class="review-card">
+      <view class="review-header">
+        <image class="user-avatar" src="{{review.avatar}}" mode="aspectFill"/>
+        <view class="user-info">
+          <text class="user-name">{{review.user}}</text>
+          <view class="rating">
+            <text wx:for="{{review.rating}}" wx:key="*this">★</text>
+          </view>
+        </view>
+        <text class="review-time">{{review.time}}</text>
+      </view>
+
+      <view class="review-content">{{review.content}}</view>
+
+      <!-- 评价图片 -->
+      <view class="review-images" wx:if="{{review.images && review.images.length > 0}}">
+        <image 
+          wx:for="{{review.images}}" 
+          wx:key="*this" 
+          src="{{item}}" 
+          mode="aspectFill"
+          bindtap="previewImage"
+          data-url="{{item}}"
+          data-urls="{{review.images}}"
+        />
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="review-actions">
+        <view class="action-btn {{isLiked ? 'active' : ''}}" bindtap="toggleLike">
+          <text>{{isLiked ? '❤️' : '🤍'}} {{review.likes}}</text>
+        </view>
+        <view class="action-btn" bindtap="share">
+          <text>↗️ 分享</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 关联门店 -->
+    <view class="store-card" wx:if="{{review.store}}" bindtap="goToStore">
+      <image class="store-logo" src="{{review.store.logo}}" mode="aspectFill"/>
+      <view class="store-info">
+        <text class="store-name">{{review.store.name}}</text>
+        <view class="store-meta">
+          <text class="rating">★ {{review.store.rating}}</text>
+          <text>{{review.store.distance}}km</text>
+        </view>
+      </view>
+      <text class="arrow">></text>
+    </view>
+
+    <!-- 评论列表 -->
+    <view class="comments-section">
+      <view class="section-title">评论 ({{comments.length}})</view>
+      
+      <!-- 评论输入 -->
+      <view class="comment-input-box">
+        <input 
+          class="comment-input" 
+          placeholder="写评论..." 
+          value="{{commentText}}"
+          bindinput="onCommentInput"
+        />
+        <button class="submit-btn" bindtap="submitComment">发送</button>
+      </view>
+
+      <!-- 评论列表 -->
+      <view class="comment-list" wx:if="{{comments.length > 0}}">
+        <view class="comment-item" wx:for="{{comments}}" wx:key="id">
+          <image class="comment-avatar" src="{{item.avatar}}" mode="aspectFill"/>
+          <view class="comment-content">
+            <view class="comment-header">
+              <text class="comment-user">{{item.user}}</text>
+              <text class="comment-time">{{item.time}}</text>
+            </view>
+            <text class="comment-text">{{item.content}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{comments.length === 0}}">
+        <text>暂无评论，快来抢沙发吧~</text>
+      </view>
+    </view>
+  </block>
+</view>

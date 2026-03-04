@@ -1,0 +1,87 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/card/card",
+    "pages/orders/orders",
+    "pages/profile/profile",
+    "pages/store-detail/store-detail",
+    "pages/service-detail/service-detail",
+    "pages/order-detail/order-detail",
+    "pages/recharge/recharge",
+    "pages/verify/verify",
+    "pages/family/family",
+    "pages/family-share/family-share",
+    "pages/merchant/merchant",
+    "pages/login/login",
+    "pages/address/address",
+    "pages/review-detail/review-detail",
+    "pages/nearby-stores/nearby-stores",
+    "pages/merchant-register/merchant-register",
+    "pages/merchant-home/merchant-home",
+    "pages/merchant-products/merchant-products",
+    "pages/merchant-orders/merchant-orders",
+    "pages/merchant-verify/merchant-verify",
+    "pages/merchant-settings/merchant-settings",
+    "pages/merchant-detail/merchant-detail",
+    "pages/merchant-services/merchant-services",
+    "pages/merchant-service-edit/merchant-service-edit",
+    "pages/merchant-employees/merchant-employees",
+    "pages/merchant-employee-add/merchant-employee-add",
+    "pages/employee-invite/employee-invite",
+    "pages/merchant-members/merchant-members",
+    "pages/merchant-statistics/merchant-statistics",
+    "pages/merchant-finance/merchant-finance",
+    "pages/merchant-logs/merchant-logs",
+    "pages/admin-home/admin-home",
+    "pages/admin-pending-merchants/admin-pending-merchants",
+    "pages/admin-merchants/admin-merchants",
+    "pages/admin-users/admin-users",
+    "pages/admin-merchant-detail/admin-merchant-detail"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#e8f4f8",
+    "navigationBarTitleText": "本地生活",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#7F8C8D",
+    "selectedColor": "#98D8C8",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "广场",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/card/card",
+        "text": "会员卡",
+        "iconPath": "images/tabbar/card.png",
+        "selectedIconPath": "images/tabbar/card-active.png"
+      },
+      {
+        "pagePath": "pages/verify/verify",
+        "text": "核销",
+        "iconPath": "images/tabbar/scan.png",
+        "selectedIconPath": "images/tabbar/scan-active.png"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "订单",
+        "iconPath": "images/tabbar/order.png",
+        "selectedIconPath": "images/tabbar/order-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tabbar/profile.png",
+        "selectedIconPath": "images/tabbar/profile-active.png"
+      }
+    ]
+  },
+  "subPackages": [],
+  "sitemapLocation": "sitemap.json"
+}

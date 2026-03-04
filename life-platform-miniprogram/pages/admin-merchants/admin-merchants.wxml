@@ -1,0 +1,226 @@
+<view class="container">
+  <!-- 统计卡片 -->
+  <view class="stats-card">
+    <view class="stat-item">
+      <text class="stat-value">{{stats.total}}</text>
+      <text class="stat-label">商家总数</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value stat-active">{{stats.active}}</text>
+      <text class="stat-label">营业中</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value stat-inactive">{{stats.inactive}}</text>
+      <text class="stat-label">已下线</text>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="iconfont icon-search search-icon"></text>
+      <input 
+        class="search-input" 
+        placeholder="搜索商家名称/联系人/电话" 
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        confirm-type="search"
+        bindconfirm="onSearch"
+      />
+      <text wx:if="{{keyword}}" class="clear-icon" bindtap="clearSearch">×</text>
+    </view>
+    <button class="search-btn" bindtap="onSearch">搜索</button>
+  </view>
+
+  <!-- 商家列表 -->
+  <view class="merchant-list">
+    <view 
+      wx:for="{{merchants}}" 
+      wx:key="id" 
+      class="merchant-card"
+      bindtap="viewDetail"
+      data-id="{{item.id}}"
+    >
+      <!-- 商家头部 -->
+      <view class="merchant-header">
+        <image class="merchant-logo" src="{{item.logo || '/images/default-shop.png'}}" mode="aspectFill" bindtap="previewImage" data-url="{{item.logo}}"/>
+        <view class="merchant-info">
+          <view class="merchant-name-row">
+            <text class="merchant-name">{{item.name}}</text>
+            <view class="status-badge {{item.status === 'active' ? 'status-active' : 'status-inactive'}}">
+              {{item.status === 'active' ? '营业中' : '已下线'}}
+            </view>
+          </view>
+          <text class="merchant-category">{{item.category_name || '未分类'}}</text>
+          <view class="merchant-contact">
+            <text class="contact-name">{{item.contact_name || '未设置联系人'}}</text>
+            <text class="contact-phone" catchtap="makePhoneCall" data-phone="{{item.contact_phone}}">{{item.contact_phone || '未设置电话'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 商家数据 -->
+      <view class="merchant-stats">
+        <view class="stat-box">
+          <text class="stat-box-value">{{item.employee_count || 0}}</text>
+          <text class="stat-box-label">员工数</text>
+        </view>
+        <view class="stat-box">
+          <text class="stat-box-value">{{item.member_count || 0}}</text>
+          <text class="stat-box-label">会员数</text>
+        </view>
+        <view class="stat-box">
+          <text class="stat-box-value">{{item.order_count || 0}}</text>
+          <text class="stat-box-label">订单数</text>
+        </view>
+      </view>
+
+      <!-- 商家地址 -->
+      <view class="merchant-address">
+        <text class="iconfont icon-location address-icon"></text>
+        <text class="address-text">{{item.address || '未设置地址'}}</text>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="action-bar">
+        <text class="merchant-id" bindtap="copyId" data-id="{{item.id}}">ID: {{item.id}}</text>
+        <view class="action-btns">
+          <button 
+            wx:if="{{item.status === 'active'}}"
+            class="action-btn btn-offline" 
+            size="mini"
+            catchtap="offlineMerchant"
+            data-id="{{item.id}}"
+          >下线</button>
+          <button 
+            wx:if="{{item.status === 'inactive'}}"
+            class="action-btn btn-online" 
+            size="mini"
+            catchtap="onlineMerchant"
+            data-id="{{item.id}}"
+          >上线</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view wx:if="{{loading}}" class="loading-more">
+      <text class="loading-text">加载中...</text>
+    </view>
+    <view wx:if="{{!hasMore && merchants.length > 0}}" class="no-more">
+      <text>没有更多了</text>
+    </view>
+    <view wx:if="{{!loading && merchants.length === 0}}" class="empty-state">
+      <image class="empty-icon" src="/images/empty.png" mode="aspectFit"/>
+      <text class="empty-text">暂无商家数据</text>
+    </view>
+  </view>
+
+  <!-- 商家详情弹窗 -->
+  <view wx:if="{{showDetailModal}}" class="modal-mask" bindtap="closeDetailModal">
+    <view class="modal-content detail-modal" catchtap="preventBubble">
+      <view class="modal-header">
+        <text class="modal-title">商家详情</text>
+        <text class="modal-close" bindtap="closeDetailModal">×</text>
+      </view>
+      <scroll-view class="detail-scroll" scroll-y>
+        <view wx:if="{{currentMerchant}}" class="detail-body">
+          <!-- 基本信息 -->
+          <view class="detail-section">
+            <text class="section-title">基本信息</text>
+            <view class="detail-item">
+              <text class="detail-label">商家ID</text>
+              <text class="detail-value" bindtap="copyId" data-id="{{currentMerchant.id}}">{{currentMerchant.id}} (点击复制)</text>
+            </view>
+            <view class="detail-item">
+              <text class="detail-label">商家名称</text>
+              <text class="detail-value">{{currentMerchant.name}}</text>
+            </view>
+            <view class="detail-item">
+              <text class="detail-label">经营类目</text>
+              <text class="detail-value">{{currentMerchant.category_name || '未分类'}}</text>
+            </view>
+            <view class="detail-item">
+              <text class="detail-label">当前状态</text>
+              <text class="detail-value {{currentMerchant.status === 'active' ? 'text-success' : 'text-danger'}}">
+                {{currentMerchant.status === 'active' ? '营业中' : '已下线'}}
+              </text>
+            </view>
+          </view>
+
+          <!-- 联系信息 -->
+          <view class="detail-section">
+            <text class="section-title">联系信息</text>
+            <view class="detail-item">
+              <text class="detail-label">联系人</text>
+              <text class="detail-value">{{currentMerchant.contact_name || '未设置'}}</text>
+            </view>
+            <view class="detail-item">
+              <text class="detail-label">联系电话</text>
+              <text class="detail-value" bindtap="makePhoneCall" data-phone="{{currentMerchant.contact_phone}}">{{currentMerchant.contact_phone || '未设置'}}</text>
+            </view>
+            <view class="detail-item">
+              <text class="detail-label">详细地址</text>
+              <text class="detail-value">{{currentMerchant.address || '未设置'}}</text>
+            </view>
+          </view>
+
+          <!-- 经营数据 -->
+          <view class="detail-section">
+            <text class="section-title">经营数据</text>
+            <view class="detail-stats">
+              <view class="detail-stat-item">
+                <text class="detail-stat-value">{{currentMerchant.employee_count || 0}}</text>
+                <text class="detail-stat-label">员工数</text>
+              </view>
+              <view class="detail-stat-item">
+                <text class="detail-stat-value">{{currentMerchant.member_count || 0}}</text>
+                <text class="detail-stat-label">会员数</text>
+              </view>
+              <view class="detail-stat-item">
+                <text class="detail-stat-value">{{currentMerchant.order_count || 0}}</text>
+                <text class="detail-stat-label">订单数</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 资质信息 -->
+          <view class="detail-section" wx:if="{{currentMerchant.license_image}}">
+            <text class="section-title">营业执照</text>
+            <image class="license-image" src="{{currentMerchant.license_image}}" mode="aspectFit" bindtap="previewImage" data-url="{{currentMerchant.license_image}}"/>
+          </view>
+
+          <!-- 审核信息 -->
+          <view class="detail-section">
+            <text class="section-title">审核信息</text>
+            <view class="detail-item">
+              <text class="detail-label">审核时间</text>
+              <text class="detail-value">{{currentMerchant.approved_at || '未知'}}</text>
+            </view>
+            <view class="detail-item">
+              <text class="detail-label">入驻时间</text>
+              <text class="detail-value">{{currentMerchant.created_at || '未知'}}</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="modal-footer">
+        <button 
+          wx:if="{{currentMerchant.status === 'active'}}"
+          class="modal-btn btn-offline" 
+          bindtap="offlineMerchant"
+          data-id="{{currentMerchant.id}}"
+        >下线商家</button>
+        <button 
+          wx:if="{{currentMerchant.status === 'inactive'}}"
+          class="modal-btn btn-online" 
+          bindtap="onlineMerchant"
+          data-id="{{currentMerchant.id}}"
+        >上线商家</button>
+        <button class="modal-btn btn-cancel" bindtap="closeDetailModal">关闭</button>
+      </view>
+    </view>
+  </view>
+</view>

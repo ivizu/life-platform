@@ -1,0 +1,143 @@
+.container {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding-bottom: 40rpx;
+}
+
+.page-header {
+  padding: 30rpx 32rpx;
+  background: #e8f4f8;
+}
+
+.page-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.page-subtitle {
+  font-size: 26rpx;
+  color: #7F8C8D;
+}
+
+.log-list {
+  padding: 24rpx;
+}
+
+.log-item {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04);
+}
+
+.log-icon-wrap {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.log-icon-wrap.type-order {
+  background: #E8F4FD;
+}
+
+.log-icon-wrap.type-verify {
+  background: #E8F5E9;
+}
+
+.log-icon-wrap.type-member {
+  background: #FFF3E0;
+}
+
+.log-icon-wrap.type-refund {
+  background: #FFEBEE;
+}
+
+.log-icon-wrap.type-default {
+  background: #ECEFF1;
+}
+
+.log-icon {
+  font-size: 40rpx;
+}
+
+.log-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.log-action {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.log-time {
+  font-size: 22rpx;
+  color: #BDC3C7;
+}
+
+.log-desc {
+  font-size: 26rpx;
+  color: #7F8C8D;
+  margin-bottom: 12rpx;
+  display: block;
+  line-height: 1.5;
+}
+
+.log-operator {
+  font-size: 22rpx;
+  color: #4A90D9;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 60rpx;
+}
+
+.empty-image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 32rpx;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #7F8C8D;
+  text-align: center;
+}
+
+.load-more {
+  padding: 24rpx;
+  text-align: center;
+}
+
+.load-text {
+  font-size: 26rpx;
+  color: #4A90D9;
+}
