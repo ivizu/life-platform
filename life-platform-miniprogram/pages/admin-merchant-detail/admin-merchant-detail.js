@@ -25,21 +25,18 @@ Page({
     this.setData({ loading: true });
 
     try {
-      // 从待审核商家列表获取详情
-      const res = await adminApi.getPendingMerchants({ page: 1, pageSize: 100 });
-      console.log('【admin-merchant-detail】商家列表返回:', res);
+      // 直接获取商家详情
+      const res = await adminApi.getMerchantDetail(merchantId);
+      console.log('【admin-merchant-detail】商家详情返回:', res);
 
       if (res.code === 200) {
-        const list = res.data?.list || [];
-        const merchant = list.find(m => m.id === merchantId);
-        
-        if (merchant) {
-          console.log('【admin-merchant-detail】找到商家:', merchant);
-          this.setData({ merchant });
-        } else {
-          console.error('【admin-merchant-detail】未找到商家');
-          wx.showToast({ title: '未找到商家信息', icon: 'none' });
-        }
+        const merchant = res.data;
+        console.log('【admin-merchant-detail】商家信息:', merchant);
+        console.log('【admin-merchant-detail】商家状态:', merchant.status, '类型:', typeof merchant.status);
+        this.setData({ merchant });
+      } else {
+        console.error('【admin-merchant-detail】获取失败:', res.message);
+        wx.showToast({ title: res.message || '未找到商家信息', icon: 'none' });
       }
     } catch (e) {
       console.error('【admin-merchant-detail】加载失败', e);

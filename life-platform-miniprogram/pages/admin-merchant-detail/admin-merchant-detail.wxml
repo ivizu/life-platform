@@ -61,7 +61,7 @@
     </view>
 
     <!-- 审核操作 -->
-    <view class="section" wx:if="{{merchant.status === 0}}">
+    <view class="section" wx:if="{{merchant.status == 0}}">
       <view class="section-title">审核操作</view>
       <view class="action-buttons">
         <view class="btn-approve" bindtap="approve">通过</view>

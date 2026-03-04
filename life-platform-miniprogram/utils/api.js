@@ -207,7 +207,10 @@ const reviewApi = {
 const adminApi = {
   // 获取仪表盘数据
   getDashboard: () => request('/admin/dashboard'),
-  
+
+  // 获取商家详情
+  getMerchantDetail: (id) => request(`/admin/merchants/${id}`),
+
   // 获取待审核商家列表
   getPendingMerchants: (params = {}) => {
     const query = Object.keys(params)

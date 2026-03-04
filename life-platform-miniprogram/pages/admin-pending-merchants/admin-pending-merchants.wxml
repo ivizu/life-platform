@@ -9,14 +9,14 @@
         <text class="merchant-phone">{{item.ownerPhone || '暂无电话'}}</text>
         <view class="status-tags">
           <text class="tag status-{{item.status}}">
-            {{item.status === 0 ? '待审核' : item.status === 2 ? '已驳回' : '未知'}}
+            {{item.status == 0 ? '待审核' : item.status == 2 ? '已驳回' : '已通过'}}
           </text>
         </view>
       </view>
       <view class="merchant-actions">
         <view class="btn-view" bindtap="viewDetail" data-id="{{item.id}}">查看</view>
-        <view wx:if="{{item.status === 0}}" class="btn-approve" bindtap="approveMerchant" data-id="{{item.id}}">通过</view>
-        <view wx:if="{{item.status === 0}}" class="btn-reject" bindtap="rejectMerchant" data-id="{{item.id}}">驳回</view>
+        <view wx:if="{{item.status == 0}}" class="btn-approve" bindtap="approveMerchant" data-id="{{item.id}}">通过</view>
+        <view wx:if="{{item.status == 0}}" class="btn-reject" bindtap="rejectMerchant" data-id="{{item.id}}">驳回</view>
       </view>
     </view>
   </view>

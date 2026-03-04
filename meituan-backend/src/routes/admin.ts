@@ -97,6 +97,58 @@ router.get('/dashboard', requireAdmin, async (req, res) => {
 });
 
 /**
+ * 获取商家详情
+ * GET /api/admin/merchants/:id
+ */
+router.get('/merchants/:id', requireAdmin, async (req, res) => {
+  try {
+    const { id } = req.params;
+    console.log('【后端-商家详情】查询商家ID:', id);
+
+    const merchant = await queryOne<any>(`
+      SELECT m.*, c.name as category_name, u.nickname as owner_name, u.phone as owner_phone
+      FROM merchants m
+      LEFT JOIN categories c ON m.category_id = c.id
+      LEFT JOIN users u ON m.owner_id = u.id
+      WHERE m.id = ?
+    `, [id]);
+
+    if (!merchant) {
+      return res.status(404).json({
+        code: 404,
+        message: '商家不存在'
+      });
+    }
+
+    res.json({
+      code: 200,
+      message: '获取成功',
+      data: {
+        id: merchant.id,
+        name: merchant.name,
+        storeName: merchant.store_name,
+        logo: merchant.logo,
+        categoryName: merchant.category_name,
+        address: merchant.address,
+        phone: merchant.phone,
+        status: merchant.status,
+        ownerName: merchant.owner_name,
+        ownerPhone: merchant.owner_phone,
+        licenseImage: merchant.license_image,
+        idCardImage: merchant.id_card_image,
+        createdAt: merchant.created_at
+      }
+    });
+  } catch (error) {
+    console.error('【后端-商家详情】获取失败:', error);
+    res.status(500).json({
+      code: 500,
+      message: '服务器内部错误'
+    });
+  }
+});
+
+/**
  * 获取待审核商家列表
  * GET /api/admin/merchants/pending
  */
@@ -158,6 +210,7 @@ router.get('/merchants/pending', requireAdmin, async (req, res) => {
           categoryName: m.category_name,
           address: m.address,
           phone: m.phone,
+          status: m.status,
           ownerName: m.owner_name,
           ownerPhone: m.owner_phone,
           licenseImage: m.license_image,
